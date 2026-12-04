@@ -78,8 +78,8 @@ def _results(tasks: list[dict]) -> dict:
     answers = {}
     for row in report.get("tasks") or []:
         answers[row["id"]] = row.get("predictions") or {}
-        known = {task["id"] for task in tasks if task["id"] in answers}
-    if len(known) == 0:
+    known = {task["id"] for task in tasks if task["id"] in answers}
+    if not known:
         return {"placeholder": True, "models": [], "summary": None, "answers": {}}
     return {
         "placeholder": False,
