@@ -1,0 +1,60 @@
+{
+  "source": "data/manifest.jsonl",
+  "pages": 270,
+  "passed": 270,
+  "failed": 0,
+  "passed_by_flaw": {
+    "low_contrast": 54,
+    "misalignment": 54,
+    "none": 54,
+    "small_tap_target": 54,
+    "text_overflow": 54
+  },
+  "method": {
+    "dom": [
+      "getBoundingClientRect",
+      "getComputedStyle",
+      "scrollWidth",
+      "clientWidth"
+    ],
+    "contrast": "WCAG 2.x relative luminance. A text pair fails below 4.5:1.",
+    "tap_target_px": 44,
+    "png": "Pixel check at deviceScaleFactor 1. No model is used."
+  },
+  "failures": [],
+  "tasks": 270,
+  "tasks_by_flaw": {
+    "low_contrast": 54,
+    "misalignment": 54,
+    "none": 54,
+    "small_tap_target": 54,
+    "text_overflow": 54
+  },
+  "tasks_by_difficulty": {
+    "easy": 90,
+    "medium": 90,
+    "hard": 90
+  },
+  "tasks_by_format": {
+    "integer": 93,
+    "multiple_choice": 93,
+    "yes_no": 84
+  },
+  "tasks_by_flaw_and_difficulty": {
+    "low_contrast|easy": 18,
+    "low_contrast|hard": 18,
+    "low_contrast|medium": 18,
+    "misalignment|easy": 18,
+    "misalignment|hard": 18,
+    "misalignment|medium": 18,
+    "none|easy": 18,
+    "none|hard": 18,
+    "none|medium": 18,
+    "small_tap_target|easy": 18,
+    "small_tap_target|hard": 18,
+    "small_tap_target|medium": 18,
+    "text_overflow|easy": 18,
+    "text_overflow|hard": 18,
+    "text_overflow|medium": 18
+  }
+}

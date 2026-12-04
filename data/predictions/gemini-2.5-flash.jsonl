@@ -1,0 +1,60 @@
+{"id":"login-low_contrast-easy-mobile-0001","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"login-low_contrast-hard-desktop-0002","model":"gemini-2.5-flash","raw":"Use your work email to continue."}
+{"id":"settings-low_contrast-medium-desktop-0002","model":"gemini-2.5-flash","raw":"no"}
+{"id":"dashboard-misalignment-easy-desktop-0002","model":"gemini-2.5-flash","raw":"1"}
+{"id":"dashboard-misalignment-hard-mobile-0002","model":"gemini-2.5-flash","raw":"1"}
+{"id":"login-misalignment-medium-mobile-0001","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"login-none-easy-mobile-0002","model":"gemini-2.5-flash","raw":"Text is below 4.5:1 contrast"}
+{"id":"dashboard-none-hard-mobile-0003","model":"gemini-2.5-flash","raw":"Text is clipped by its box"}
+{"id":"login-none-medium-desktop-0003","model":"gemini-2.5-flash","raw":"1"}
+{"id":"settings-small_tap_target-easy-desktop-0001","model":"gemini-2.5-flash","raw":"1"}
+{"id":"login-small_tap_target-hard-desktop-0002","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"settings-small_tap_target-medium-mobile-0003","model":"gemini-2.5-flash","raw":"There is no flaw"}
+{"id":"login-text_overflow-easy-desktop-0002","model":"gemini-2.5-flash","raw":"Text is clipped by its box"}
+{"id":"login-text_overflow-hard-desktop-0003","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"dashboard-text_overflow-medium-mobile-0003","model":"gemini-2.5-flash","raw":"International wire"}
+{"id":"settings-low_contrast-easy-mobile-0002","model":"gemini-2.5-flash","raw":"1"}
+{"id":"dashboard-low_contrast-hard-mobile-0001","model":"gemini-2.5-flash","raw":"Pay"}
+{"id":"login-low_contrast-medium-mobile-0002","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"dashboard-misalignment-easy-desktop-0001","model":"gemini-2.5-flash","raw":"An item is offset by 20 pixels or more"}
+{"id":"settings-misalignment-hard-desktop-0002","model":"gemini-2.5-flash","raw":"1"}
+{"id":"dashboard-misalignment-medium-desktop-0002","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"login-none-easy-desktop-0002","model":"gemini-2.5-flash","raw":"Text is below 4.5:1 contrast"}
+{"id":"login-none-hard-desktop-0001","model":"gemini-2.5-flash","raw":"2"}
+{"id":"dashboard-none-medium-mobile-0002","model":"gemini-2.5-flash","raw":"no"}
+{"id":"dashboard-small_tap_target-easy-desktop-0001","model":"gemini-2.5-flash","raw":"no"}
+{"id":"pricing-small_tap_target-hard-mobile-0001","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"login-small_tap_target-medium-desktop-0001","model":"gemini-2.5-flash","raw":"1"}
+{"id":"settings-text_overflow-easy-mobile-0002","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"settings-text_overflow-hard-desktop-0001","model":"gemini-2.5-flash","raw":"operations"}
+{"id":"dashboard-text_overflow-medium-desktop-0001","model":"gemini-2.5-flash","raw":"1"}
+{"id":"dashboard-low_contrast-easy-desktop-0002","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"dashboard-low_contrast-hard-mobile-0002","model":"gemini-2.5-flash","raw":"$8,420"}
+{"id":"settings-low_contrast-medium-mobile-0002","model":"gemini-2.5-flash","raw":"Email"}
+{"id":"settings-misalignment-easy-mobile-0003","model":"gemini-2.5-flash","raw":"1"}
+{"id":"dashboard-misalignment-hard-desktop-0002","model":"gemini-2.5-flash","raw":"2"}
+{"id":"dashboard-misalignment-medium-mobile-0003","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"dashboard-none-easy-desktop-0002","model":"gemini-2.5-flash","raw":"1"}
+{"id":"login-none-hard-mobile-0002","model":"gemini-2.5-flash","raw":"An item is offset by 20 pixels or more"}
+{"id":"pricing-none-medium-desktop-0002","model":"gemini-2.5-flash","raw":"1"}
+{"id":"pricing-small_tap_target-easy-desktop-0003","model":"gemini-2.5-flash","raw":"1"}
+{"id":"login-small_tap_target-hard-mobile-0002","model":"gemini-2.5-flash","raw":">"}
+{"id":"dashboard-small_tap_target-medium-desktop-0002","model":"gemini-2.5-flash","raw":"1"}
+{"id":"dashboard-text_overflow-easy-mobile-0001","model":"gemini-2.5-flash","raw":"2"}
+{"id":"settings-text_overflow-hard-mobile-0002","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"settings-text_overflow-medium-mobile-0001","model":"gemini-2.5-flash","raw":"operations.desk"}
+{"id":"login-low_contrast-easy-mobile-0002","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"dashboard-low_contrast-hard-desktop-0002","model":"gemini-2.5-flash","raw":"Home"}
+{"id":"login-low_contrast-medium-desktop-0003","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"login-misalignment-easy-desktop-0002","model":"gemini-2.5-flash","raw":"Oakline"}
+{"id":"settings-misalignment-hard-mobile-0002","model":"gemini-2.5-flash","raw":"An item is offset by 20 pixels or more"}
+{"id":"pricing-misalignment-medium-mobile-0001","model":"gemini-2.5-flash","raw":"3"}
+{"id":"login-none-easy-desktop-0001","model":"gemini-2.5-flash","raw":"no"}
+{"id":"pricing-none-hard-mobile-0001","model":"gemini-2.5-flash","raw":"2"}
+{"id":"settings-none-medium-mobile-0002","model":"gemini-2.5-flash","raw":"0"}
+{"id":"dashboard-small_tap_target-easy-mobile-0001","model":"gemini-2.5-flash","raw":"2"}
+{"id":"settings-small_tap_target-hard-mobile-0001","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"pricing-small_tap_target-medium-desktop-0001","model":"gemini-2.5-flash","raw":"2"}
+{"id":"dashboard-text_overflow-easy-desktop-0002","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"dashboard-text_overflow-hard-mobile-0002","model":"gemini-2.5-flash","raw":"yes"}
+{"id":"pricing-text_overflow-medium-desktop-0002","model":"gemini-2.5-flash","raw":"Professional plan"}

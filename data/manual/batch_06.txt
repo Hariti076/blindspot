@@ -1,0 +1,93 @@
+data/manual/batch_06
+
+t51.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.
+
+Reply with one integer and nothing else.
+
+t52.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.
+
+Reply with one of these options, copied exactly:
+yes
+no
+
+t53.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.
+
+Reply with one integer and nothing else.
+
+t54.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.
+
+Reply with one integer and nothing else.
+
+t55.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.
+
+Reply with one integer and nothing else.
+
+t56.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.
+
+Reply with one of these options, copied exactly:
+yes
+no
+
+t57.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.
+
+Reply with one integer and nothing else.
+
+t58.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.
+
+Reply with one of these options, copied exactly:
+yes
+no
+
+t59.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.
+
+Reply with one of these options, copied exactly:
+yes
+no
+
+t60.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Which text is clipped by its box?
+
+Reply with one of these options, copied exactly:
+Plans
+H
+Harbor
+Professional plan

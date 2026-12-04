@@ -1,0 +1,16 @@
+Blindspot manual eval
+
+Each PNG is one screenshot. Paste the image into the chat with the question under it.
+The question and the allowed options are printed for each batch, and saved beside the images.
+Batches: 6, up to 10 images each, named t01.png, t02.png, and so on.
+
+Reply with the answer alone. An integer is one integer. yes and no are the words yes or no.
+A multiple choice reply is one option copied exactly.
+
+Copy each reply into a copy of answers_TEMPLATE.csv. Columns are task_id, short_id, model, answer.
+Leave model blank or set it to the name you will pass to import.
+
+  python -m eval manual import --model chatgpt-free --file data/manual/answers_chatgpt.csv
+  python -m eval score
+
+Blank cells and replies that are not an allowed answer are flagged and left unscored.

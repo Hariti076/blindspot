@@ -1,0 +1,60 @@
+{"id":"pricing-low_contrast-easy-desktop-0001","model":"gemini-3.5-flash-lite","raw":"1"}
+{"id":"pricing-low_contrast-easy-mobile-0001","model":"gemini-3.5-flash-lite","raw":"$48 / month"}
+{"id":"pricing-low_contrast-medium-desktop-0001","model":"gemini-3.5-flash-lite","raw":"yes"}
+{"id":"pricing-low_contrast-medium-mobile-0001","model":"gemini-3.5-flash-lite","raw":"$48 / month"}
+{"id":"pricing-low_contrast-hard-desktop-0001","model":"gemini-3.5-flash-lite","raw":"3"}
+{"id":"pricing-low_contrast-hard-mobile-0001","model":"gemini-3.5-flash-lite","raw":"yes"}
+{"id":"pricing-misalignment-easy-desktop-0001","model":"gemini-3.5-flash-lite","raw":"Text is below 4.5:1 contrast"}
+{"id":"pricing-misalignment-easy-mobile-0001","model":"gemini-3.5-flash-lite","raw":"0"}
+{"id":"pricing-misalignment-medium-desktop-0001","model":"gemini-3.5-flash-lite","raw":"no"}
+{"id":"pricing-misalignment-medium-mobile-0001","model":"gemini-3.5-flash-lite","raw":"0"}
+{"id":"pricing-misalignment-hard-desktop-0001","model":"gemini-3.5-flash-lite","raw":"yes"}
+{"id":"pricing-misalignment-hard-mobile-0001","model":"gemini-3.5-flash-lite","raw":"yes"}
+{"id":"pricing-small_tap_target-easy-desktop-0001","model":"gemini-3.5-flash-lite","raw":"yes"}
+{"id":"pricing-small_tap_target-easy-mobile-0001","model":"gemini-3.5-flash-lite","raw":"yes"}
+{"id":"pricing-small_tap_target-medium-desktop-0001","model":"gemini-3.5-flash-lite","raw":"2"}
+{"id":"pricing-small_tap_target-medium-mobile-0001","model":"gemini-3.5-flash-lite","raw":"no"}
+{"id":"pricing-small_tap_target-hard-desktop-0001","model":"gemini-3.5-flash-lite","raw":"Text is below 4.5:1 contrast"}
+{"id":"pricing-small_tap_target-hard-mobile-0001","model":"gemini-3.5-flash-lite","raw":"yes"}
+{"id":"pricing-text_overflow-easy-desktop-0001","model":"gemini-3.5-flash-lite","raw":"Professional workspace"}
+{"id":"pricing-text_overflow-easy-mobile-0001","model":"gemini-3.5-flash-lite","raw":"Professional workspace"}
+{"id":"pricing-text_overflow-medium-desktop-0001","model":"gemini-3.5-flash-lite","raw":"Professional plan"}
+{"id":"pricing-text_overflow-medium-mobile-0001","model":"gemini-3.5-flash-lite","raw":"yes"}
+{"id":"pricing-text_overflow-hard-desktop-0001","model":"gemini-3.5-flash-lite","raw":"3"}
+{"id":"pricing-text_overflow-hard-mobile-0001","model":"gemini-3.5-flash-lite","raw":"5"}
+{"id":"pricing-none-easy-desktop-0001","model":"gemini-3.5-flash-lite","raw":"0"}
+{"id":"pricing-none-easy-mobile-0001","model":"gemini-3.5-flash-lite","raw":"Text is below 4.5:1 contrast"}
+{"id":"pricing-none-medium-desktop-0001","model":"gemini-3.5-flash-lite","raw":"0"}
+{"id":"pricing-none-medium-mobile-0001","model":"gemini-3.5-flash-lite","raw":"no"}
+{"id":"pricing-none-hard-desktop-0001","model":"gemini-3.5-flash-lite","raw":"1"}
+{"id":"pricing-none-hard-mobile-0001","model":"gemini-3.5-flash-lite","raw":"3"}
+{"id":"dashboard-low_contrast-easy-desktop-0001","model":"gemini-3.5-flash-lite","raw":"yes"}
+{"id":"dashboard-low_contrast-easy-mobile-0001","model":"gemini-3.5-flash-lite","raw":"$12,080"}
+{"id":"dashboard-low_contrast-medium-desktop-0001","model":"gemini-3.5-flash-lite","raw":"$12,080"}
+{"id":"dashboard-low_contrast-medium-mobile-0001","model":"gemini-3.5-flash-lite","raw":"yes"}
+{"id":"dashboard-low_contrast-hard-desktop-0001","model":"gemini-3.5-flash-lite","raw":"no"}
+{"id":"dashboard-low_contrast-hard-mobile-0001","model":"gemini-3.5-flash-lite","raw":"Pay"}
+{"id":"dashboard-misalignment-easy-desktop-0001","model":"gemini-3.5-flash-lite","raw":"An item is offset by 20 pixels or more"}
+{"id":"dashboard-misalignment-easy-mobile-0001","model":"gemini-3.5-flash-lite","raw":"1"}
+{"id":"dashboard-misalignment-medium-desktop-0001","model":"gemini-3.5-flash-lite","raw":"1"}
+{"id":"dashboard-misalignment-medium-mobile-0001","model":"gemini-3.5-flash-lite","raw":"An item is offset by 20 pixels or more"}
+{"id":"dashboard-misalignment-hard-desktop-0001","model":"gemini-3.5-flash-lite","raw":"2"}
+{"id":"dashboard-misalignment-hard-mobile-0001","model":"gemini-3.5-flash-lite","raw":"1"}
+{"id":"dashboard-small_tap_target-easy-desktop-0001","model":"gemini-3.5-flash-lite","raw":"no"}
+{"id":"dashboard-small_tap_target-easy-mobile-0001","model":"gemini-3.5-flash-lite","raw":"3"}
+{"id":"dashboard-small_tap_target-medium-desktop-0001","model":"gemini-3.5-flash-lite","raw":"1"}
+{"id":"dashboard-small_tap_target-medium-mobile-0001","model":"gemini-3.5-flash-lite","raw":"Text is below 4.5:1 contrast"}
+{"id":"dashboard-small_tap_target-hard-desktop-0001","model":"gemini-3.5-flash-lite","raw":"An item is offset by 20 pixels or more"}
+{"id":"dashboard-small_tap_target-hard-mobile-0001","model":"gemini-3.5-flash-lite","raw":"3"}
+{"id":"dashboard-text_overflow-easy-desktop-0001","model":"gemini-3.5-flash-lite","raw":"International transfer"}
+{"id":"dashboard-text_overflow-easy-mobile-0001","model":"gemini-3.5-flash-lite","raw":"3"}
+{"id":"dashboard-text_overflow-medium-desktop-0001","model":"gemini-3.5-flash-lite","raw":"2"}
+{"id":"dashboard-text_overflow-medium-mobile-0001","model":"gemini-3.5-flash-lite","raw":"1"}
+{"id":"dashboard-text_overflow-hard-desktop-0001","model":"gemini-3.5-flash-lite","raw":"3"}
+{"id":"dashboard-text_overflow-hard-mobile-0001","model":"gemini-3.5-flash-lite","raw":"International"}
+{"id":"dashboard-none-easy-desktop-0001","model":"gemini-3.5-flash-lite","raw":"no"}
+{"id":"dashboard-none-easy-mobile-0001","model":"gemini-3.5-flash-lite","raw":"2"}
+{"id":"dashboard-none-medium-desktop-0001","model":"gemini-3.5-flash-lite","raw":"Text is below 4.5:1 contrast"}
+{"id":"dashboard-none-medium-mobile-0001","model":"gemini-3.5-flash-lite","raw":"no"}
+{"id":"dashboard-none-hard-desktop-0001","model":"gemini-3.5-flash-lite","raw":"3"}
+{"id":"dashboard-none-hard-mobile-0001","model":"gemini-3.5-flash-lite","raw":"Text is below 4.5:1 contrast"}

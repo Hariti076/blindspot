@@ -1,0 +1,108 @@
+data/manual/batch_05
+
+t41.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Which control is smaller than 44 by 44 pixels?
+
+Reply with one of these options, copied exactly:
+H
+Harbor
+Welcome back
+>
+
+t42.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.
+
+Reply with one integer and nothing else.
+
+t43.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.
+
+Reply with one integer and nothing else.
+
+t44.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.
+
+Reply with one of these options, copied exactly:
+yes
+no
+
+t45.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Which text is clipped by its box?
+
+Reply with one of these options, copied exactly:
+Settings
+Account
+operations.desk
+Name
+
+t46.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.
+
+Reply with one of these options, copied exactly:
+yes
+no
+
+t47.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Which text is below a 4.5:1 contrast ratio?
+
+Reply with one of these options, copied exactly:
+Harbor
+H
+Home
+$12,080
+
+t48.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.
+
+Reply with one of these options, copied exactly:
+yes
+no
+
+t49.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+Which item is offset by 20 pixels or more from its aligned group?
+
+Reply with one of these options, copied exactly:
+Sign in
+Welcome back
+Oakline
+O
+
+t50.png
+Look at the screenshot and answer the question. Use only what is visible.
+Reply with the answer alone. Do not explain.
+
+What is the design or accessibility flaw in this screen?
+
+Reply with one of these options, copied exactly:
+There is no flaw
+Text is below 4.5:1 contrast
+A control is smaller than 44 by 44 pixels
+An item is offset by 20 pixels or more
+Text is clipped by its box

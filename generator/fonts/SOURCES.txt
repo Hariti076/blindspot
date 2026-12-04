@@ -1,0 +1,4 @@
+Inter.ttf static https://cdn.jsdelivr.net/fontsource/fonts/inter@5.2.6/latin-400-normal.ttf
+SourceSans3.ttf static https://cdn.jsdelivr.net/fontsource/fonts/source-sans-3@5.2.6/latin-400-normal.ttf
+IBMPlexMono.ttf static https://cdn.jsdelivr.net/fontsource/fonts/ibm-plex-mono@5.2.6/latin-400-normal.ttf
+SourceSerif4.ttf static https://cdn.jsdelivr.net/fontsource/fonts/source-serif-4@5.2.6/latin-400-normal.ttf

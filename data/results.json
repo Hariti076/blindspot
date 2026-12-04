@@ -1,0 +1,1818 @@
+{
+  "task_count": 60,
+  "models": [
+    "gemini-2.5-flash",
+    "gemma3:4b"
+  ],
+  "skipped_models": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "answered": 10,
+      "total": 60
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "answered": 0,
+      "total": 60
+    },
+    {
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "answered": 0,
+      "total": 60
+    },
+    {
+      "model": "gpt-4o",
+      "answered": 0,
+      "total": 60
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-30b-a3b-reasoning:free",
+      "answered": 0,
+      "total": 60
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "answered": 6,
+      "total": 60
+    },
+    {
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "answered": 5,
+      "total": 60
+    },
+    {
+      "model": "nvidia/nemotron-nano-12b-v2-vl:free",
+      "answered": 0,
+      "total": 60
+    },
+    {
+      "model": "particle-ai/particle-1:free",
+      "answered": 0,
+      "total": 60
+    },
+    {
+      "model": "<that-id>",
+      "answered": 0,
+      "total": 60
+    },
+    {
+      "model": "your-model-name",
+      "answered": 0,
+      "total": 60
+    }
+  ],
+  "summary": {
+    "gemini-2.5-flash": {
+      "correct": 40,
+      "total": 60,
+      "accuracy": 0.6667,
+      "by_flaw": {
+        "low_contrast": {
+          "correct": 9,
+          "total": 12,
+          "accuracy": 0.75
+        },
+        "misalignment": {
+          "correct": 9,
+          "total": 12,
+          "accuracy": 0.75
+        },
+        "small_tap_target": {
+          "correct": 8,
+          "total": 12,
+          "accuracy": 0.6667
+        },
+        "text_overflow": {
+          "correct": 11,
+          "total": 12,
+          "accuracy": 0.9167
+        },
+        "none": {
+          "correct": 3,
+          "total": 12,
+          "accuracy": 0.25
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "correct": 13,
+          "total": 20,
+          "accuracy": 0.65
+        },
+        "medium": {
+          "correct": 14,
+          "total": 20,
+          "accuracy": 0.7
+        },
+        "hard": {
+          "correct": 13,
+          "total": 20,
+          "accuracy": 0.65
+        }
+      }
+    },
+    "gemma3:4b": {
+      "correct": 20,
+      "total": 60,
+      "accuracy": 0.3333,
+      "by_flaw": {
+        "low_contrast": {
+          "correct": 5,
+          "total": 12,
+          "accuracy": 0.4167
+        },
+        "misalignment": {
+          "correct": 2,
+          "total": 12,
+          "accuracy": 0.1667
+        },
+        "small_tap_target": {
+          "correct": 5,
+          "total": 12,
+          "accuracy": 0.4167
+        },
+        "text_overflow": {
+          "correct": 7,
+          "total": 12,
+          "accuracy": 0.5833
+        },
+        "none": {
+          "correct": 1,
+          "total": 12,
+          "accuracy": 0.0833
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "correct": 7,
+          "total": 20,
+          "accuracy": 0.35
+        },
+        "medium": {
+          "correct": 4,
+          "total": 20,
+          "accuracy": 0.2
+        },
+        "hard": {
+          "correct": 9,
+          "total": 20,
+          "accuracy": 0.45
+        }
+      }
+    }
+  },
+  "most_missed": [
+    {
+      "id": "dashboard-low_contrast-hard-mobile-0001",
+      "image": "data/raw/dashboard-low_contrast-hard-mobile-0001.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "Which text is below a 4.5:1 contrast ratio?",
+      "answer": "$8,420",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Pay",
+          "parsed": "Pay",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "Refunds",
+          "parsed": null,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-misalignment-hard-desktop-0002",
+      "image": "data/raw/dashboard-misalignment-hard-desktop-0002.png",
+      "flaw_type": "misalignment",
+      "difficulty": "hard",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-none-easy-desktop-0002",
+      "image": "data/raw/dashboard-none-easy-desktop-0002.png",
+      "flaw_type": "none",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-none-hard-mobile-0003",
+      "image": "data/raw/dashboard-none-hard-mobile-0003.png",
+      "flaw_type": "none",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "There is no flaw",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-small_tap_target-easy-mobile-0001",
+      "image": "data/raw/dashboard-small_tap_target-easy-mobile-0001.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-text_overflow-easy-mobile-0001",
+      "image": "data/raw/dashboard-text_overflow-easy-mobile-0001.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "4",
+          "parsed": 4,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-none-easy-desktop-0002",
+      "image": "data/raw/login-none-easy-desktop-0002.png",
+      "flaw_type": "none",
+      "difficulty": "easy",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "There is no flaw",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Text is below 4.5:1 contrast",
+          "parsed": "Text is below 4.5:1 contrast",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "An item is offset by 20 pixels or more",
+          "parsed": "An item is offset by 20 pixels or more",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-none-easy-mobile-0002",
+      "image": "data/raw/login-none-easy-mobile-0002.png",
+      "flaw_type": "none",
+      "difficulty": "easy",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "There is no flaw",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Text is below 4.5:1 contrast",
+          "parsed": "Text is below 4.5:1 contrast",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-none-hard-desktop-0001",
+      "image": "data/raw/login-none-hard-desktop-0001.png",
+      "flaw_type": "none",
+      "difficulty": "hard",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-none-hard-mobile-0002",
+      "image": "data/raw/login-none-hard-mobile-0002.png",
+      "flaw_type": "none",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "There is no flaw",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "An item is offset by 20 pixels or more",
+          "parsed": "An item is offset by 20 pixels or more",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-none-medium-desktop-0003",
+      "image": "data/raw/login-none-medium-desktop-0003.png",
+      "flaw_type": "none",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "pricing-misalignment-medium-mobile-0001",
+      "image": "data/raw/pricing-misalignment-medium-mobile-0001.png",
+      "flaw_type": "misalignment",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "pricing-none-hard-mobile-0001",
+      "image": "data/raw/pricing-none-hard-mobile-0001.png",
+      "flaw_type": "none",
+      "difficulty": "hard",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "4",
+          "parsed": 4,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "pricing-none-medium-desktop-0002",
+      "image": "data/raw/pricing-none-medium-desktop-0002.png",
+      "flaw_type": "none",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "pricing-small_tap_target-medium-desktop-0001",
+      "image": "data/raw/pricing-small_tap_target-medium-desktop-0001.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "login-low_contrast-easy-mobile-0001",
+      "image": "data/raw/login-low_contrast-easy-mobile-0001.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "easy",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "login-low_contrast-hard-desktop-0002",
+      "image": "data/raw/login-low_contrast-hard-desktop-0002.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "Which text is below a 4.5:1 contrast ratio?",
+      "answer": "Use your work email to continue.",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Use your work email to continue.",
+          "parsed": "Use your work email to continue.",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "Welcome back",
+          "parsed": "Welcome back",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "settings-low_contrast-medium-desktop-0002",
+      "image": "data/raw/settings-low_contrast-medium-desktop-0002.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "medium",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "no",
+          "parsed": "no",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "no",
+          "parsed": "no",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-misalignment-easy-desktop-0002",
+      "image": "data/raw/dashboard-misalignment-easy-desktop-0002.png",
+      "flaw_type": "misalignment",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-misalignment-hard-mobile-0002",
+      "image": "data/raw/dashboard-misalignment-hard-mobile-0002.png",
+      "flaw_type": "misalignment",
+      "difficulty": "hard",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "4",
+          "parsed": 4,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-misalignment-medium-mobile-0001",
+      "image": "data/raw/login-misalignment-medium-mobile-0001.png",
+      "flaw_type": "misalignment",
+      "difficulty": "medium",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "login-none-easy-mobile-0002",
+      "image": "data/raw/login-none-easy-mobile-0002.png",
+      "flaw_type": "none",
+      "difficulty": "easy",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "There is no flaw",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Text is below 4.5:1 contrast",
+          "parsed": "Text is below 4.5:1 contrast",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-none-hard-mobile-0003",
+      "image": "data/raw/dashboard-none-hard-mobile-0003.png",
+      "flaw_type": "none",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "There is no flaw",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-none-medium-desktop-0003",
+      "image": "data/raw/login-none-medium-desktop-0003.png",
+      "flaw_type": "none",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "settings-small_tap_target-easy-desktop-0001",
+      "image": "data/raw/settings-small_tap_target-easy-desktop-0001.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-small_tap_target-hard-desktop-0002",
+      "image": "data/raw/login-small_tap_target-hard-desktop-0002.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "hard",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "settings-small_tap_target-medium-mobile-0003",
+      "image": "data/raw/settings-small_tap_target-medium-mobile-0003.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "medium",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "A control is smaller than 44 by 44 pixels",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "There is no flaw",
+          "parsed": "There is no flaw",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "A control is smaller than 44 by 44 pixels",
+          "parsed": "A control is smaller than 44 by 44 pixels",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "login-text_overflow-easy-desktop-0002",
+      "image": "data/raw/login-text_overflow-easy-desktop-0002.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "easy",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "Text is clipped by its box",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "Text is below 4.5:1 contrast",
+          "parsed": "Text is below 4.5:1 contrast",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-text_overflow-hard-desktop-0003",
+      "image": "data/raw/login-text_overflow-hard-desktop-0003.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "hard",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "dashboard-text_overflow-medium-mobile-0003",
+      "image": "data/raw/dashboard-text_overflow-medium-mobile-0003.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "medium",
+      "format": "multiple_choice",
+      "question": "Which text is clipped by its box?",
+      "answer": "International wire",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "International wire",
+          "parsed": "International wire",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "International wire",
+          "parsed": "International wire",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "settings-low_contrast-easy-mobile-0002",
+      "image": "data/raw/settings-low_contrast-easy-mobile-0002.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-low_contrast-hard-mobile-0001",
+      "image": "data/raw/dashboard-low_contrast-hard-mobile-0001.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "Which text is below a 4.5:1 contrast ratio?",
+      "answer": "$8,420",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Pay",
+          "parsed": "Pay",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "Refunds",
+          "parsed": null,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-low_contrast-medium-mobile-0002",
+      "image": "data/raw/login-low_contrast-medium-mobile-0002.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "medium",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "no",
+          "parsed": "no",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-misalignment-easy-desktop-0001",
+      "image": "data/raw/dashboard-misalignment-easy-desktop-0001.png",
+      "flaw_type": "misalignment",
+      "difficulty": "easy",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "An item is offset by 20 pixels or more",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "An item is offset by 20 pixels or more",
+          "parsed": "An item is offset by 20 pixels or more",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "settings-misalignment-hard-desktop-0002",
+      "image": "data/raw/settings-misalignment-hard-desktop-0002.png",
+      "flaw_type": "misalignment",
+      "difficulty": "hard",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-misalignment-medium-desktop-0002",
+      "image": "data/raw/dashboard-misalignment-medium-desktop-0002.png",
+      "flaw_type": "misalignment",
+      "difficulty": "medium",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "no",
+          "parsed": "no",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-none-easy-desktop-0002",
+      "image": "data/raw/login-none-easy-desktop-0002.png",
+      "flaw_type": "none",
+      "difficulty": "easy",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "There is no flaw",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Text is below 4.5:1 contrast",
+          "parsed": "Text is below 4.5:1 contrast",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "An item is offset by 20 pixels or more",
+          "parsed": "An item is offset by 20 pixels or more",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-none-hard-desktop-0001",
+      "image": "data/raw/login-none-hard-desktop-0001.png",
+      "flaw_type": "none",
+      "difficulty": "hard",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-none-medium-mobile-0002",
+      "image": "data/raw/dashboard-none-medium-mobile-0002.png",
+      "flaw_type": "none",
+      "difficulty": "medium",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "no",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "no",
+          "parsed": "no",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-small_tap_target-easy-desktop-0001",
+      "image": "data/raw/dashboard-small_tap_target-easy-desktop-0001.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "easy",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "no",
+          "parsed": "no",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "pricing-small_tap_target-hard-mobile-0001",
+      "image": "data/raw/pricing-small_tap_target-hard-mobile-0001.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "hard",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "login-small_tap_target-medium-desktop-0001",
+      "image": "data/raw/login-small_tap_target-medium-desktop-0001.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "settings-text_overflow-easy-mobile-0002",
+      "image": "data/raw/settings-text_overflow-easy-mobile-0002.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "easy",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "settings-text_overflow-hard-desktop-0001",
+      "image": "data/raw/settings-text_overflow-hard-desktop-0001.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "Which text is clipped by its box?",
+      "answer": "operations",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "operations",
+          "parsed": "operations",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "operations",
+          "parsed": "operations",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "dashboard-text_overflow-medium-desktop-0001",
+      "image": "data/raw/dashboard-text_overflow-medium-desktop-0001.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-low_contrast-easy-desktop-0002",
+      "image": "data/raw/dashboard-low_contrast-easy-desktop-0002.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "easy",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "dashboard-low_contrast-hard-mobile-0002",
+      "image": "data/raw/dashboard-low_contrast-hard-mobile-0002.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "Which text is below a 4.5:1 contrast ratio?",
+      "answer": "$8,420",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "$8,420",
+          "parsed": "$8,420",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "$8,420",
+          "parsed": "$8,420",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "settings-low_contrast-medium-mobile-0002",
+      "image": "data/raw/settings-low_contrast-medium-mobile-0002.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "medium",
+      "format": "multiple_choice",
+      "question": "Which text is below a 4.5:1 contrast ratio?",
+      "answer": "Email",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Email",
+          "parsed": "Email",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "Settings",
+          "parsed": "Settings",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "settings-misalignment-easy-mobile-0003",
+      "image": "data/raw/settings-misalignment-easy-mobile-0003.png",
+      "flaw_type": "misalignment",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-misalignment-hard-desktop-0002",
+      "image": "data/raw/dashboard-misalignment-hard-desktop-0002.png",
+      "flaw_type": "misalignment",
+      "difficulty": "hard",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-misalignment-medium-mobile-0003",
+      "image": "data/raw/dashboard-misalignment-medium-mobile-0003.png",
+      "flaw_type": "misalignment",
+      "difficulty": "medium",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "no",
+          "parsed": "no",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-none-easy-desktop-0002",
+      "image": "data/raw/dashboard-none-easy-desktop-0002.png",
+      "flaw_type": "none",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-none-hard-mobile-0002",
+      "image": "data/raw/login-none-hard-mobile-0002.png",
+      "flaw_type": "none",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "There is no flaw",
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "An item is offset by 20 pixels or more",
+          "parsed": "An item is offset by 20 pixels or more",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "pricing-none-medium-desktop-0002",
+      "image": "data/raw/pricing-none-medium-desktop-0002.png",
+      "flaw_type": "none",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "pricing-small_tap_target-easy-desktop-0003",
+      "image": "data/raw/pricing-small_tap_target-easy-desktop-0003.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-small_tap_target-hard-mobile-0002",
+      "image": "data/raw/login-small_tap_target-hard-mobile-0002.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "Which control is smaller than 44 by 44 pixels?",
+      "answer": ">",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": ">",
+          "parsed": ">",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "H",
+          "parsed": "H",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-small_tap_target-medium-desktop-0002",
+      "image": "data/raw/dashboard-small_tap_target-medium-desktop-0002.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "1",
+          "parsed": 1,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "4",
+          "parsed": 4,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-text_overflow-easy-mobile-0001",
+      "image": "data/raw/dashboard-text_overflow-easy-mobile-0001.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "4",
+          "parsed": 4,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "settings-text_overflow-hard-mobile-0002",
+      "image": "data/raw/settings-text_overflow-hard-mobile-0002.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "hard",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "settings-text_overflow-medium-mobile-0001",
+      "image": "data/raw/settings-text_overflow-medium-mobile-0001.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "medium",
+      "format": "multiple_choice",
+      "question": "Which text is clipped by its box?",
+      "answer": "operations.desk",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "operations.desk",
+          "parsed": "operations.desk",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "Name",
+          "parsed": "Name",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-low_contrast-easy-mobile-0002",
+      "image": "data/raw/login-low_contrast-easy-mobile-0002.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "easy",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "no",
+          "parsed": "no",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-low_contrast-hard-desktop-0002",
+      "image": "data/raw/dashboard-low_contrast-hard-desktop-0002.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "Which text is below a 4.5:1 contrast ratio?",
+      "answer": "$12,080",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Home",
+          "parsed": "Home",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "$12,080",
+          "parsed": "$12,080",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "login-low_contrast-medium-desktop-0003",
+      "image": "data/raw/login-low_contrast-medium-desktop-0003.png",
+      "flaw_type": "low_contrast",
+      "difficulty": "medium",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "login-misalignment-easy-desktop-0002",
+      "image": "data/raw/login-misalignment-easy-desktop-0002.png",
+      "flaw_type": "misalignment",
+      "difficulty": "easy",
+      "format": "multiple_choice",
+      "question": "Which item is offset by 20 pixels or more from its aligned group?",
+      "answer": "Sign in",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Oakline",
+          "parsed": "Oakline",
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "Sign in",
+          "parsed": "Sign in",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "settings-misalignment-hard-mobile-0002",
+      "image": "data/raw/settings-misalignment-hard-mobile-0002.png",
+      "flaw_type": "misalignment",
+      "difficulty": "hard",
+      "format": "multiple_choice",
+      "question": "What is the design or accessibility flaw in this screen?",
+      "answer": "An item is offset by 20 pixels or more",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "An item is offset by 20 pixels or more",
+          "parsed": "An item is offset by 20 pixels or more",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "Text is clipped by its box",
+          "parsed": "Text is clipped by its box",
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "pricing-misalignment-medium-mobile-0001",
+      "image": "data/raw/pricing-misalignment-medium-mobile-0001.png",
+      "flaw_type": "misalignment",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "login-none-easy-desktop-0001",
+      "image": "data/raw/login-none-easy-desktop-0001.png",
+      "flaw_type": "none",
+      "difficulty": "easy",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "no",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "no",
+          "parsed": "no",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "no",
+          "parsed": "no",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "pricing-none-hard-mobile-0001",
+      "image": "data/raw/pricing-none-hard-mobile-0001.png",
+      "flaw_type": "none",
+      "difficulty": "hard",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "4",
+          "parsed": 4,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "settings-none-medium-mobile-0002",
+      "image": "data/raw/settings-none-medium-mobile-0002.png",
+      "flaw_type": "none",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 0,
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "0",
+          "parsed": 0,
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-small_tap_target-easy-mobile-0001",
+      "image": "data/raw/dashboard-small_tap_target-easy-mobile-0001.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "easy",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "settings-small_tap_target-hard-mobile-0001",
+      "image": "data/raw/settings-small_tap_target-hard-mobile-0001.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "hard",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "pricing-small_tap_target-medium-desktop-0001",
+      "image": "data/raw/pricing-small_tap_target-medium-desktop-0001.png",
+      "flaw_type": "small_tap_target",
+      "difficulty": "medium",
+      "format": "integer",
+      "question": "How many design or accessibility flaws are in this screen? Count text below 4.5:1 contrast, an item offset by 20 pixels or more from its aligned group, a control smaller than 44 by 44 pixels, and text clipped by its box. Count each flaw once.",
+      "answer": 1,
+      "correct_models": 0,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "2",
+          "parsed": 2,
+          "correct": false
+        },
+        "gemma3:4b": {
+          "raw": "3",
+          "parsed": 3,
+          "correct": false
+        }
+      }
+    },
+    {
+      "id": "dashboard-text_overflow-easy-desktop-0002",
+      "image": "data/raw/dashboard-text_overflow-easy-desktop-0002.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "easy",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "dashboard-text_overflow-hard-mobile-0002",
+      "image": "data/raw/dashboard-text_overflow-hard-mobile-0002.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "hard",
+      "format": "yes_no",
+      "question": "Does this screen contain a design or accessibility flaw? Count a flaw only when text is below 4.5:1 contrast, an item is offset by 20 pixels or more from its aligned group, a control is smaller than 44 by 44 pixels, or text is clipped by its box.",
+      "answer": "yes",
+      "correct_models": 2,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "yes",
+          "parsed": "yes",
+          "correct": true
+        }
+      }
+    },
+    {
+      "id": "pricing-text_overflow-medium-desktop-0002",
+      "image": "data/raw/pricing-text_overflow-medium-desktop-0002.png",
+      "flaw_type": "text_overflow",
+      "difficulty": "medium",
+      "format": "multiple_choice",
+      "question": "Which text is clipped by its box?",
+      "answer": "Professional plan",
+      "correct_models": 1,
+      "predictions": {
+        "gemini-2.5-flash": {
+          "raw": "Professional plan",
+          "parsed": "Professional plan",
+          "correct": true
+        },
+        "gemma3:4b": {
+          "raw": "Plans",
+          "parsed": "Plans",
+          "correct": false
+        }
+      }
+    }
+  ]
+}

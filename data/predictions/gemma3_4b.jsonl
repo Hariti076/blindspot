@@ -1,0 +1,60 @@
+{"id":"login-low_contrast-easy-mobile-0001","model":"gemma3:4b","raw":"yes"}
+{"id":"login-low_contrast-hard-desktop-0002","model":"gemma3:4b","raw":"Welcome back"}
+{"id":"settings-low_contrast-medium-desktop-0002","model":"gemma3:4b","raw":"no"}
+{"id":"dashboard-misalignment-easy-desktop-0002","model":"gemma3:4b","raw":"3"}
+{"id":"dashboard-misalignment-hard-mobile-0002","model":"gemma3:4b","raw":"4"}
+{"id":"login-misalignment-medium-mobile-0001","model":"gemma3:4b","raw":"yes"}
+{"id":"login-none-easy-mobile-0002","model":"gemma3:4b","raw":"Text is clipped by its box"}
+{"id":"dashboard-none-hard-mobile-0003","model":"gemma3:4b","raw":"Text is clipped by its box"}
+{"id":"login-none-medium-desktop-0003","model":"gemma3:4b","raw":"3"}
+{"id":"settings-small_tap_target-easy-desktop-0001","model":"gemma3:4b","raw":"3"}
+{"id":"login-small_tap_target-hard-desktop-0002","model":"gemma3:4b","raw":"yes"}
+{"id":"settings-small_tap_target-medium-mobile-0003","model":"gemma3:4b","raw":"A control is smaller than 44 by 44 pixels"}
+{"id":"login-text_overflow-easy-desktop-0002","model":"gemma3:4b","raw":"Text is below 4.5:1 contrast"}
+{"id":"login-text_overflow-hard-desktop-0003","model":"gemma3:4b","raw":"yes"}
+{"id":"dashboard-text_overflow-medium-mobile-0003","model":"gemma3:4b","raw":"International wire"}
+{"id":"settings-low_contrast-easy-mobile-0002","model":"gemma3:4b","raw":"3"}
+{"id":"dashboard-low_contrast-hard-mobile-0001","model":"gemma3:4b","raw":"Refunds"}
+{"id":"login-low_contrast-medium-mobile-0002","model":"gemma3:4b","raw":"no"}
+{"id":"dashboard-misalignment-easy-desktop-0001","model":"gemma3:4b","raw":"Text is clipped by its box"}
+{"id":"settings-misalignment-hard-desktop-0002","model":"gemma3:4b","raw":"3"}
+{"id":"dashboard-misalignment-medium-desktop-0002","model":"gemma3:4b","raw":"no"}
+{"id":"login-none-easy-desktop-0002","model":"gemma3:4b","raw":"An item is offset by 20 pixels or more"}
+{"id":"login-none-hard-desktop-0001","model":"gemma3:4b","raw":"3"}
+{"id":"dashboard-none-medium-mobile-0002","model":"gemma3:4b","raw":"yes"}
+{"id":"dashboard-small_tap_target-easy-desktop-0001","model":"gemma3:4b","raw":"yes"}
+{"id":"pricing-small_tap_target-hard-mobile-0001","model":"gemma3:4b","raw":"yes"}
+{"id":"login-small_tap_target-medium-desktop-0001","model":"gemma3:4b","raw":"2"}
+{"id":"settings-text_overflow-easy-mobile-0002","model":"gemma3:4b","raw":"yes"}
+{"id":"settings-text_overflow-hard-desktop-0001","model":"gemma3:4b","raw":"operations"}
+{"id":"dashboard-text_overflow-medium-desktop-0001","model":"gemma3:4b","raw":"3"}
+{"id":"dashboard-low_contrast-easy-desktop-0002","model":"gemma3:4b","raw":"yes"}
+{"id":"dashboard-low_contrast-hard-mobile-0002","model":"gemma3:4b","raw":"$8,420"}
+{"id":"settings-low_contrast-medium-mobile-0002","model":"gemma3:4b","raw":"Settings"}
+{"id":"settings-misalignment-easy-mobile-0003","model":"gemma3:4b","raw":"3"}
+{"id":"dashboard-misalignment-hard-desktop-0002","model":"gemma3:4b","raw":"3"}
+{"id":"dashboard-misalignment-medium-mobile-0003","model":"gemma3:4b","raw":"no"}
+{"id":"dashboard-none-easy-desktop-0002","model":"gemma3:4b","raw":"3"}
+{"id":"login-none-hard-mobile-0002","model":"gemma3:4b","raw":"Text is clipped by its box"}
+{"id":"pricing-none-medium-desktop-0002","model":"gemma3:4b","raw":"3"}
+{"id":"pricing-small_tap_target-easy-desktop-0003","model":"gemma3:4b","raw":"3"}
+{"id":"login-small_tap_target-hard-mobile-0002","model":"gemma3:4b","raw":"H"}
+{"id":"dashboard-small_tap_target-medium-desktop-0002","model":"gemma3:4b","raw":"4"}
+{"id":"dashboard-text_overflow-easy-mobile-0001","model":"gemma3:4b","raw":"4"}
+{"id":"settings-text_overflow-hard-mobile-0002","model":"gemma3:4b","raw":"yes"}
+{"id":"settings-text_overflow-medium-mobile-0001","model":"gemma3:4b","raw":"Name"}
+{"id":"login-low_contrast-easy-mobile-0002","model":"gemma3:4b","raw":"no"}
+{"id":"dashboard-low_contrast-hard-desktop-0002","model":"gemma3:4b","raw":"$12,080"}
+{"id":"login-low_contrast-medium-desktop-0003","model":"gemma3:4b","raw":"yes"}
+{"id":"login-misalignment-easy-desktop-0002","model":"gemma3:4b","raw":"Sign in"}
+{"id":"settings-misalignment-hard-mobile-0002","model":"gemma3:4b","raw":"Text is clipped by its box"}
+{"id":"pricing-misalignment-medium-mobile-0001","model":"gemma3:4b","raw":"3"}
+{"id":"login-none-easy-desktop-0001","model":"gemma3:4b","raw":"no"}
+{"id":"pricing-none-hard-mobile-0001","model":"gemma3:4b","raw":"4"}
+{"id":"settings-none-medium-mobile-0002","model":"gemma3:4b","raw":"3"}
+{"id":"dashboard-small_tap_target-easy-mobile-0001","model":"gemma3:4b","raw":"3"}
+{"id":"settings-small_tap_target-hard-mobile-0001","model":"gemma3:4b","raw":"yes"}
+{"id":"pricing-small_tap_target-medium-desktop-0001","model":"gemma3:4b","raw":"3"}
+{"id":"dashboard-text_overflow-easy-desktop-0002","model":"gemma3:4b","raw":"yes"}
+{"id":"dashboard-text_overflow-hard-mobile-0002","model":"gemma3:4b","raw":"yes"}
+{"id":"pricing-text_overflow-medium-desktop-0002","model":"gemma3:4b","raw":"Plans"}

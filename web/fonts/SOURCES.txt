@@ -1,0 +1,5 @@
+Bricolage Grotesque 700 and Instrument Sans 400/500, latin woff2 builds.
+https://cdn.jsdelivr.net/fontsource/fonts/bricolage-grotesque@5.2.5/latin-700-normal.woff2
+https://cdn.jsdelivr.net/fontsource/fonts/instrument-sans@5.2.5/latin-400-normal.woff2
+https://cdn.jsdelivr.net/fontsource/fonts/instrument-sans@5.2.5/latin-500-normal.woff2
+Licenses: OFL-BricolageGrotesque.txt and OFL-InstrumentSans.txt in this folder.
