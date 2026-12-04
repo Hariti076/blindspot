@@ -1,112 +1,146 @@
 # Blindspot
 
-Blindspot tests whether a multimodal model can see a design or accessibility flaw in a generated UI screenshot. The answer key is measured from the page. A model never writes it.
+**Can an AI that builds a screen also see what is wrong with one?**
 
-The current set has 270 tasks. Validation passed 270 and failed 0. The scored run is 60 tasks: gemini-2.5-flash 40/60 (0.6667) and gemma3:4b 20/60 (0.3333). `make web` has loaded those accuracies into the site.
+Blindspot is a benchmark that tests whether a multimodal model can spot a design or accessibility flaw in a generated UI screenshot. The reference answer is **measured from the live page, never written by a model**, so the grader cannot share the blindspots of the model it grades.
 
-Designed and built by Hariti.
+Built for the Innodata AI Hackathon. Designed and built by Hariti.
+
+| | |
+|---|---|
+| Tasks | **270** screenshots, each with a question and a verified answer |
+| Validation | **270 passed, 0 failed** |
+| Scored run | 60-task balanced subset, temperature 0, exact-match parsing |
+| gemini-2.5-flash | **40/60 (0.6667)** |
+| gemma3:4b | **20/60 (0.3333)** |
+
+## Why this exists
+
+Models now generate interfaces. A generated screen can still hide a price, clip an email address, shift a card out of its row, or ship a control smaller than a thumb. Judging screenshots by asking another model to look at them is circular. Blindspot grades them by measurement instead.
+
+## What is in the set
+
+Four product screens (pricing page, mobile dashboard, login, settings panel), each rendered at **1280×800** (desktop) and **390×844** (mobile), `deviceScaleFactor` 1. Every page has exactly one flaw, or is a clean control with none.
+
+| Flaw | Fail line |
+|---|---|
+| Low contrast | Text below 4.5:1 (WCAG 2.x relative luminance) |
+| Misalignment | An item 20px or more off its aligned group |
+| Small tap target | A control under 44×44px |
+| Text overflow | A string clipped by its box by 24px or more |
+| No flaw | Clean control, expected answer is 0 / no / "There is no flaw" |
+
+Difficulty moves the flaw toward the fail line. Hard pages also carry a **decoy** that looks wrong but passes (text at about 4.8:1, a 10px indent outside the group, a 48px companion control).
+
+| | Easy | Medium | Hard |
+|---|---|---|---|
+| Contrast | 2.6:1 | 3.5:1 | 4.2:1 |
+| Offset | 28px | 22px | 21px |
+| Tap size | 32px | 38px | 42px |
+| Overflow | 90px | 48px | 28px |
+
+The grid is balanced: 54 tasks per flaw, 90 per difficulty, 18 per flaw-and-difficulty cell. Question formats are an integer count, yes/no, or multiple choice. Question text is shared across images, so the wording never names the flaw.
+
+## How answers are verified
+
+```
+Compose  ->  Inject one flaw  ->  Render PNG  ->  Measure live DOM  ->  Reference answer
+```
+
+1. **Compose** a legal page from a template, palette, typeface and copy chosen by seed.
+2. **Inject** one flaw (or none) and record the generator's intent in `data/manifest.jsonl`.
+3. **Render** with headless Chromium. The saved HTML sits beside each PNG.
+4. **Measure** the saved HTML: `getBoundingClientRect`, `getComputedStyle`, `scrollWidth` / `clientWidth`, and the WCAG ratio. The remeasurement, not the intent, becomes the answer in `data/ground_truth.jsonl`.
+5. **Check the picture.** A pixel check of the PNG confirms the flaw is visible in the image the model actually sees.
+
+A page passes only if the measured flaw is the single expected one, it falls in that difficulty's band, and the PNG shows it. If any page fails, validation writes neither the ground truth nor `data/tasks.jsonl`.
+
+Example (`pricing-low_contrast-easy-mobile-0001`): "$48 / month" measured at **2.5972:1**, foreground rgb(163, 159, 159) on rgb(254, 254, 254).
+
+## Results
+
+60-task subset, seed 270 (12 per flaw, 20 per difficulty). Both models answered every task. Any reply that is not the answer alone scores incorrect.
+
+| Model | Correct | Accuracy | Low contrast | Misalignment | Small target | Clipped text | No flaw |
+|---|---|---|---|---|---|---|---|
+| gemini-2.5-flash | 40/60 | 0.6667 | 9/12 | 9/12 | 8/12 | 11/12 | 3/12 |
+| gemma3:4b | 20/60 | 0.3333 | 5/12 | 2/12 | 5/12 | 7/12 | 1/12 |
+
+By difficulty: gemini-2.5-flash 13/20 easy, 14/20 medium, 13/20 hard. gemma3:4b 7/20 easy, 4/20 medium, 9/20 hard.
+
+**Takeaways**
+
+- Clipped text is the easiest flaw for both models.
+- **Clean screens are the hardest**: both models report a flaw where the measurement found none (gemini 3/12, gemma 1/12).
+- Difficulty barely moves gemini's score, so the failure is detection, not fine measurement.
+
+These figures cover the 60 scored tasks, not the other 210 validated pages. See `submission/report.md` for the full write-up and limitations.
 
 ## Quick start
 
-Use Python 3.11. On this machine the system `python` is newer, so the Makefile calls `.venv/Scripts/python.exe`.
+Requires Python 3.11 and Node. The Makefile calls `.venv/Scripts/python.exe` (Windows layout); override with `make PYTHON=.venv/bin/python ...` on macOS or Linux.
 
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe -m playwright install chromium
-make generate
-make validate
+
+make generate     # render the 270 pages
+make validate     # pytest, remeasure every page, write data/tasks.jsonl
 ```
 
-`make generate` renders the pages. `make validate` runs pytest, remeasures every page, and writes `data/tasks.jsonl` only when every page passes.
-
-The site needs Node. Install once, then build:
+Build the results site:
 
 ```powershell
 cd web
 npm install
 cd ..
-make web
-```
-
-`make web` writes WebP thumbnails and `web/public/data/site.json`, then builds `web/dist`. Preview it with:
-
-```powershell
+make web          # thumbnails + web/public/data/site.json, then web/dist
 cd web
 npm run preview -- --host 127.0.0.1 --port 4173
 ```
 
-## Regenerate the tasks
+A 20-page smoke set covering every flaw and difficulty: `python -m generator --smoke`, then `make validate`.
+
+## Score a model
+
+`make eval` scores saved replies once at least two models each have a parsed answer for every task, then writes `data/results.json`.
+
+**API mode** (temperature 0) reads `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY` / `GOOGLE_API_KEY`:
 
 ```powershell
-make generate
-make validate
-```
-
-`make generate` replaces `data/raw`, `data/manifest.jsonl`, and the previous ground truth and task files. Run `make validate` afterward so the answer key and `data/tasks.jsonl` match the new screenshots.
-
-A 20-page smoke set, covering every flaw and difficulty, is:
-
-```powershell
-.venv\Scripts\python.exe -m generator --smoke
-make validate
-```
-
-Full generation is 4 templates × 5 cases × 3 difficulties × 2 viewports for seeds 1 and 2, plus 30 extra pages from seed 3. That is 270 pages. Desktop is 1280×800. Mobile is 390×844. `deviceScaleFactor` is 1.
-
-## How answers are verified
-
-Each PNG has a saved HTML file beside it. Validation opens that file in headless Chromium and measures the live DOM:
-
-- `getBoundingClientRect` and `getComputedStyle` for position, size, and color
-- `scrollWidth` and `clientWidth` for clipped text
-- WCAG 2.x relative luminance, with a fail line below 4.5:1
-- a pixel check of the PNG, so the flaw is visible in the image the model sees
-
-A page passes only when the measured flaw is the single expected one, the measurement sits in that difficulty's band, and the PNG shows it. `data/manifest.jsonl` records what the generator intended. The reference answer is the remeasurement, written to `data/ground_truth.jsonl`. If any page fails, validation does not write the ground truth or the task file.
-
-Questions are then built from those measurements. The same question text is used across images, so the wording does not reveal the flaw. Formats are an integer count, yes or no, or multiple choice. The verified answer is 0, no, or "There is no flaw" on the clean controls.
-
-## Score models
-
-`make eval` scores the saved replies when at least two models each have a parsed answer for every task. Until then it leaves `data/results.json` unwritten and exports `data/manual/`.
-
-Paste each screenshot into a chat model with the question from `data/manual/template.csv`. The reply must be the answer alone. Import one filled file per model, then score:
-
-```powershell
-.venv\Scripts\python.exe -m eval import --model "ChatGPT" --file filled-chatgpt.csv
-.venv\Scripts\python.exe -m eval import --model "Claude" --file filled-claude.csv
-.venv\Scripts\python.exe -m eval score
-```
-
-API mode uses `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY` / `GOOGLE_API_KEY`. Temperature is 0. A reply that adds any extra words scores incorrect.
-
-One Gemini key can score two free models:
-
-```powershell
-$env:GEMINI_API_KEY = "paste-gemini-key"
-.venv\Scripts\python.exe -m eval api --model gemini:gemini-3.8-flash --model gemini:gemini-3.5-flash-lite
+$env:GEMINI_API_KEY = "paste-key"
+.venv\Scripts\python.exe -m eval api --model gemini:gemini-2.5-flash --model openai:gpt-4o
 .venv\Scripts\python.exe -m eval score
 make web
 ```
 
-Paid keys use the same shape:
+**Manual mode** exports screenshots and `data/manual/template.csv`. Paste each image into any chat model with the question, then import one filled file per model:
 
 ```powershell
-.venv\Scripts\python.exe -m eval api --model openai:gpt-4o --model anthropic:claude-sonnet-4-5
+.venv\Scripts\python.exe -m eval import --model "ChatGPT" --file filled-chatgpt.csv
+.venv\Scripts\python.exe -m eval score
 ```
 
-After a real `data/results.json` exists, run `make web` again. The site then shows each model's accuracy.
+Parsing is exact: an integer, `yes` / `no`, or one multiple-choice option copied as written. Extra words score incorrect.
 
-## Layout
+## Repository layout
 
 | Path | Role |
 |---|---|
 | `generator/` | Templates, flaw injection, measurement, validation |
-| `data/` | Screenshots, manifest, ground truth, tasks, manual packet |
+| `data/` | Screenshots, manifest, ground truth, tasks, manual packet, results |
 | `eval/` | API calls, CSV import, scorer |
-| `web/` | Results site |
+| `web/` | Results site (React + Vite) |
 | `submission/` | Report and deck outline |
 | `tests/` | Contrast formula and injector checks |
 
-The written report is `submission/report.md`. The slide outline is `submission/deck-outline.md`.
+## Limitations
+
+- Pages are synthetic: four templates, one flaw or none, English copy. Real screens with several overlapping flaws are out of scope.
+- Hard contrast is authored near 4.2:1, so a color-management difference would matter. The pixel check is tuned for `deviceScaleFactor` 1 and the vendored OFL fonts.
+- The model comparison covers the 60-task subset, not all 270 pages.
+
+## Credit
+
+Designed and built by Hariti. Fonts are vendored OFL files. Repository: https://github.com/Hariti076/blindspot
