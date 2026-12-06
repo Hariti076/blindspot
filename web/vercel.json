@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR_RENDER_SERVICE.onrender.com/api/:path*"
+      "destination": "https://blindspot-api-73a4.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
