@@ -10,7 +10,7 @@ COPY data/ground_truth.jsonl /app/data/ground_truth.jsonl
 
 ENV PYTHONUNBUFFERED=1
 ENV GROUND_TRUTH=/app/data/ground_truth.jsonl
-ENV UPLOAD_DIR=/var/data/uploads
+ENV UPLOAD_DIR=/tmp/uploads
 
 EXPOSE 8000
 

@@ -4,7 +4,7 @@ services:
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
-    plan: 0.5c-512mb
+    plan: free
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
@@ -18,11 +18,7 @@ services:
       - key: CORS_ORIGIN
         sync: false
       - key: UPLOAD_DIR
-        value: /var/data/uploads
-    disk:
-      name: uploads
-      mountPath: /var/data
-      sizeGB: 1
+        value: /tmp/uploads
 
 databases:
   - name: blindspot-db

@@ -151,7 +151,9 @@ The API is not deployed on Vercel. `render.yaml` and `backend/Dockerfile` (Playw
 | `JWT_SECRET` | Long random string (`render.yaml` can generate it) |
 | `COOKIE_SECURE` | `true` |
 | `CORS_ORIGIN` | The Vercel production origin, for example `https://your-app.vercel.app`, with no trailing slash |
-| `UPLOAD_DIR` | `/var/data/uploads` |
+| `UPLOAD_DIR` | `/tmp/uploads` |
+
+The free web plan has no persistent disk. Uploaded audit files live in `/tmp/uploads`, which the API creates on startup, and Render deletes them whenever the service restarts, redeploys, or spins down. Accounts and audit rows stay in Postgres. The screenshots in `web/public/screens` are part of the frontend and are not affected.
 
 After Render assigns a URL, paste that origin into Vercel as `BACKEND_URL`’s stand-in: replace `YOUR_RENDER_SERVICE` in `web/vercel.json`, set `VITE_BACKEND_URL` to the same origin, and redeploy. Do not put `JWT_SECRET` or database URLs in the frontend.
 
