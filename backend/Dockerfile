@@ -9,6 +9,7 @@ COPY backend/app /app/app
 COPY data/ground_truth.jsonl /app/data/ground_truth.jsonl
 
 ENV PYTHONUNBUFFERED=1
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 ENV GROUND_TRUTH=/app/data/ground_truth.jsonl
 ENV UPLOAD_DIR=/tmp/uploads
 

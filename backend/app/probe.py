@@ -27,6 +27,13 @@ PROBE_JS = r"""
     }
     return [255, 255, 255];
   };
+  const markOf = (el) => {
+    const existing = el.getAttribute("data-blindspot");
+    if (existing) return existing;
+    const id = "n" + (document.querySelectorAll("[data-blindspot]").length + 1);
+    el.setAttribute("data-blindspot", id);
+    return id;
+  };
   const nodes = [];
   const seen = new Set();
   for (const el of document.querySelectorAll("h1,h2,h3,p,a,button,li,label,span,td,th,input")) {
@@ -37,6 +44,7 @@ PROBE_JS = r"""
     const text = (el.innerText || el.getAttribute("placeholder") || "").replace(/\s+/g, " ").trim().slice(0, 80);
     if (!text || !fg) continue;
     nodes.push({
+      mark: markOf(el),
       text,
       fg: [fg.r, fg.g, fg.b],
       bg: background(el),
@@ -55,6 +63,7 @@ PROBE_JS = r"""
     if (!shown(el)) continue;
     const rect = el.getBoundingClientRect();
     controls.push({
+      mark: markOf(el),
       text: (el.innerText || el.getAttribute("aria-label") || el.getAttribute("placeholder") || el.tagName).replace(/\s+/g, " ").trim().slice(0, 40),
       w: rect.width,
       h: rect.height,
@@ -74,6 +83,7 @@ PROBE_JS = r"""
       items: kids.map((el) => {
         const rect = el.getBoundingClientRect();
         return {
+          mark: markOf(el),
           text: (el.innerText || "").replace(/\s+/g, " ").trim().slice(0, 32),
           left: rect.left,
           inset: rect.left - parent.getBoundingClientRect().left,
@@ -84,6 +94,7 @@ PROBE_JS = r"""
     if (groups.length >= 12) break;
   }
   const images = [...document.querySelectorAll("img")].filter(shown).map((el) => ({
+    mark: markOf(el),
     src: el.currentSrc || el.getAttribute("src") || "",
     alt: el.hasAttribute("alt") ? el.getAttribute("alt") : null,
     box: box(el)
@@ -96,7 +107,7 @@ PROBE_JS = r"""
       el.getAttribute("aria-labelledby") ||
       el.closest("label")
     );
-    return { name: el.getAttribute("name") || el.type || "field", labelled, box: box(el) };
+    return { mark: markOf(el), name: el.getAttribute("name") || el.type || "field", labelled, box: box(el) };
   });
   return { nodes, controls, groups, images, fields, width: window.innerWidth, height: window.innerHeight };
 }

@@ -163,7 +163,7 @@ def accessibility_score(issues: list[Issue]) -> int:
 
 
 def _contrast_fixes(fg: tuple[int, int, int], bg: tuple[int, int, int], minimum: float) -> list[Fix]:
-    nearest, ratio = closest_passing_color(fg, bg, minimum)
+    nearest, ratio = closest_passing_color(fg, bg, max(minimum, 4.5))
     stronger, strong_ratio = closest_passing_color(fg, bg, 7)
     return [
         Fix(
@@ -258,7 +258,7 @@ def detect(probe: dict) -> list[Issue]:
                     summary=f"Low contrast on “{text}”",
                     detail=f"{ratio:.2f}:1, below {minimum:.1f}:1. {hex_color(foreground)} on {hex_color(background)}.",
                     box=node.get("box"),
-                    extra={"ratio": round(ratio, 4), "fg": list(foreground), "bg": list(background), "minimum": minimum},
+                    extra={"mark": node.get("mark"), "ratio": round(ratio, 4), "fg": list(foreground), "bg": list(background), "minimum": minimum, "large": minimum == 3.0},
                     fixes=_contrast_fixes(foreground, background, minimum),
                 )
             )
@@ -279,7 +279,7 @@ def detect(probe: dict) -> list[Issue]:
                     summary=f"Clipped text on “{text}”",
                     detail=f"About {overflow:.0f}px of text sits outside the box.",
                     box=node.get("box"),
-                    extra={"overflow_px": round(overflow, 1)},
+                    extra={"mark": node.get("mark"), "overflow_px": round(overflow, 1)},
                     fixes=_overflow_fixes(overflow),
                 )
             )
@@ -296,7 +296,7 @@ def detect(probe: dict) -> list[Issue]:
                     summary=f"Small target on “{text}”",
                     detail=f"{width:.0f}×{height:.0f}px is under 44×44.",
                     box=control.get("box"),
-                    extra={"width_px": width, "height_px": height},
+                    extra={"mark": control.get("mark"), "width_px": width, "height_px": height},
                     fixes=_tap_fixes(width, height),
                 )
             )
@@ -320,7 +320,7 @@ def detect(probe: dict) -> list[Issue]:
                     summary=f"Misaligned “{text}”",
                     detail=f"{abs(offset):.0f}px off the shared edge.",
                     box=worst.get("box"),
-                    extra={"offset_px": round(offset, 1)},
+                    extra={"mark": worst.get("mark"), "offset_px": round(offset, 1)},
                     fixes=_align_fixes(offset),
                 )
             )

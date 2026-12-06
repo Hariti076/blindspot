@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import asyncio
 import io
 import json
+import os
 from pathlib import Path
 
 import httpx
@@ -21,6 +23,7 @@ from .probe import PROBE_JS
 from .reports import markdown_report, pdf_report
 from .ssrf import SsrfError, check_url
 from .store import owned_audit, pack_result, public_audit, purge_old_images, save_audit
+from .verify import inject_style, scope_fix_css, verification_label
 
 router = APIRouter(prefix="/api")
 
@@ -151,25 +154,37 @@ def _vision(image_bytes: bytes, mime: str, api_key: str) -> list[dict]:
     return issues if isinstance(issues, list) else []
 
 
-def _render(html: str, width: int, height: int) -> tuple[dict, bytes]:
+def chromium_args() -> list[str]:
+    args = ["--disable-dev-shm-usage"]
+    geteuid = getattr(os, "geteuid", None)
+    if geteuid is not None and geteuid() == 0:
+        args.append("--no-sandbox")
+    return args
+
+
+def _render(html: str, width: int, height: int) -> tuple[dict, bytes, str]:
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as error:
         raise HTTPException(status_code=503, detail="Playwright is not installed, so this page cannot be measured yet.") from error
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            browser = playwright.chromium.launch(args=chromium_args())
             page = browser.new_page(viewport={"width": width, "height": height})
-            page.route("**/*", lambda route: route.abort())
-            page.set_content(html, wait_until="domcontentloaded", timeout=15000)
-            probe = page.evaluate(PROBE_JS)
-            shot = page.screenshot(type="png")
-            browser.close()
+            try:
+                page.route("**/*", lambda route: route.abort())
+                page.set_content(html, wait_until="domcontentloaded", timeout=15000)
+                probe = page.evaluate(PROBE_JS)
+                marked = page.content()
+                shot = page.screenshot(type="png")
+                return probe, shot, marked
+            finally:
+                page.close()
+                browser.close()
     except HTTPException:
         raise
     except Exception as error:
         raise HTTPException(status_code=422, detail="The page could not be rendered.") from error
-    return probe, shot
 
 
 def _fetch_html(url: str) -> str:
@@ -267,9 +282,10 @@ def audit_url(body: dict, request: Request, db: Session = Depends(get_db), user:
     html = _fetch_html(url)
     width = 390 if body.get("viewport") == "mobile" else 1280
     height = 844 if body.get("viewport") == "mobile" else 800
-    probe, shot = _render(html, width, height)
+    probe, shot, marked = _render(html, width, height)
     issues = detect(probe)
-    result = pack_result(issues, "Measured", "url", MEASURED_NOTE, html=html)
+    result = pack_result(issues, "Measured", "url", MEASURED_NOTE, html=marked)
+    result["viewport"] = {"width": width, "height": height}
     image = Image.open(io.BytesIO(shot))
     row = save_audit(db, user.id, "url", result, image)
     return public_audit(row)
@@ -294,9 +310,10 @@ async def audit_html(
     html = payload.decode("utf-8", errors="replace")
     width = 390 if viewport == "mobile" else 1280
     height = 844 if viewport == "mobile" else 800
-    probe, shot = _render(html, width, height)
+    probe, shot, marked = await asyncio.to_thread(_render, html, width, height)
     issues = detect(probe)
-    result = pack_result(issues, "Measured", "html", MEASURED_NOTE, html=html)
+    result = pack_result(issues, "Measured", "html", MEASURED_NOTE, html=marked)
+    result["viewport"] = {"width": width, "height": height}
     image = Image.open(io.BytesIO(shot))
     row = save_audit(db, user.id, "html", result, image)
     return public_audit(row)
@@ -368,17 +385,17 @@ def fix(body: dict, request: Request, db: Session = Depends(get_db), user: User 
     html = result.get("html") or ""
     if not html:
         return {"label": "Preview only", "css": css, "verified": None, "audit": public_audit(row)}
-    styled = html.replace("</head>", f"<style>{css}</style></head>", 1) if "</head>" in html else f"<style>{css}</style>{html}"
-    probe, shot = _render(styled, 1280, 800)
+    mark = (issue.get("extra") or {}).get("mark")
+    applied = scope_fix_css(css, str(mark) if mark else None)
+    styled = inject_style(html, applied)
+    viewport = result.get("viewport") or {}
+    width = int(viewport.get("width") or 1280)
+    height = int(viewport.get("height") or 800)
+    probe, shot, marked = _render(styled, width, height)
     issues = detect(probe)
-    verified = "Verified after re-measure."
-    if issue.get("type") == "low_contrast":
-        ratios = [item.extra.get("ratio") for item in issues if item.type == "low_contrast" and item.extra.get("ratio")]
-        if ratios:
-            verified = f"Verified: now {min(ratios):.1f}:1"
-        else:
-            verified = "Verified: contrast now clears the threshold."
-    updated = pack_result(issues, "Measured", row.source_type, MEASURED_NOTE, html=styled, verified=verified)
+    verified = verification_label(issue, probe)
+    updated = pack_result(issues, "Measured", row.source_type, MEASURED_NOTE, html=marked, verified=verified)
+    updated["viewport"] = {"width": width, "height": height}
     image = Image.open(io.BytesIO(shot))
     folder = Path(row.image_path).parent if row.image_path else settings.upload_dir / str(user.id)
     folder.mkdir(parents=True, exist_ok=True)

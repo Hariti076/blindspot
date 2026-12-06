@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .audit_routes import router as audit_router
 from .auth_routes import router as auth_router
+from .browsercheck import playwright_status
 from .db import init_db
 
 app = FastAPI(title="Blindspot")
@@ -26,8 +27,10 @@ app.include_router(audit_router)
 @app.on_event("startup")
 def startup() -> None:
     init_db()
+    playwright_status()
 
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"ok": True}
+    ready, _version = playwright_status()
+    return {"ok": True, "playwright": ready}
