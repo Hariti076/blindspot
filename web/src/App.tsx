@@ -13,7 +13,7 @@ export function App() {
 
   useEffect(() => {
     let gone = false;
-    fetch("data/site.json")
+    fetch("/data/site.json")
       .then((response) => {
         if (!response.ok) throw new Error(`site data ${response.status}`);
         return response.json() as Promise<SiteData>;

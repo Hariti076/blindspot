@@ -135,6 +135,10 @@ Parsing is exact: an integer, `yes` / `no`, or one multiple-choice option copied
 | `submission/` | Report and deck outline |
 | `tests/` | Contrast formula and injector checks |
 
+## Deploy
+
+The results site is static. `vercel.json` builds `web/` and publishes `web/dist`. Import this repository in Vercel, leave the root directory as the repository root, and deploy. No environment variables are required. Scores and thumbnails are already in `web/public`.
+
 ## Limitations
 
 - Pages are synthetic: four templates, one flaw or none, English copy. Real screens with several overlapping flaws are out of scope.
