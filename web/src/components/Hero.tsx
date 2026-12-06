@@ -1,66 +1,123 @@
-import { useRef, type MouseEvent } from "react";
-import { motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { useState, type PointerEvent } from "react";
+import { Eye, GitBranch } from "lucide-react";
+import { DeviceFrame, Kicker } from "../brand";
+import { contrastRatio, mixRgb } from "../contrast";
 import type { SiteData } from "../types";
 
-export function Hero({ hero }: { hero: SiteData["hero"] }) {
-  const reduce = useReducedMotion();
-  const stage = useRef<HTMLDivElement>(null);
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
+const INK: [number, number, number] = [13, 15, 58];
+const PAPER: [number, number, number] = [254, 254, 254];
+const FAIL_LINE = 4.5;
 
-  function onMove(event: MouseEvent<HTMLDivElement>) {
-    if (reduce || !stage.current || window.innerWidth < 860) return;
-    const rect = stage.current.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width - 0.5;
-    const py = (event.clientY - rect.top) / rect.height - 0.5;
-    rotateY.set(px * 10);
-    rotateX.set(py * -8);
-  }
+function measuredRatio(value: unknown) {
+  return typeof value === "number" ? `${value}:1` : null;
+}
 
-  function onLeave() {
-    rotateX.set(0);
-    rotateY.set(0);
+export function Hero({ data }: { data: SiteData }) {
+  const [amount, setAmount] = useState(72);
+  const fg = mixRgb(INK, PAPER, amount / 100);
+  const ratio = contrastRatio(fg, PAPER);
+  const pass = ratio >= FAIL_LINE;
+  const desktop =
+    data.tasks.find((task) => task.id === "pricing-low_contrast-easy-desktop-0001") ?? data.example;
+  const desktopRatio =
+    "measured_values" in desktop ? measuredRatio(desktop.measured_values.ratio) : `${data.example.ratio}:1`;
+  const stats = [
+    [data.screenshots, "screenshots"],
+    [data.validation_failed, "validation failures"],
+    [data.flaw_types, "flaw types"],
+    [data.scored_tasks, "scored tasks"],
+  ] as const;
+
+  function spotlight(event: PointerEvent<HTMLElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--sx", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--sy", `${event.clientY - rect.top}px`);
   }
 
   return (
-    <section className="hero wrap" aria-labelledby="hero-title">
-      <div>
-        <p className="kicker">Benchmark</p>
-        <h1 id="hero-title">AI can build a screen. Can it see what's wrong with one?</h1>
-        <p className="lede">
-          Generated interfaces, one flaw at a time. The answer key is measured from the page, not from a model.
-        </p>
-      </div>
-      <div className="stage" ref={stage} onMouseMove={onMove} onMouseLeave={onLeave}>
-        <div className="phone-wrap">
-          <motion.div className="phone" style={{ rotate: reduce ? 0 : -8, rotateX, rotateY }}>
-            <div className="screen">
-              <img src={hero.image} alt="Generated pricing screen with one measured contrast flaw" />
-              {reduce ? null : (
-                <motion.div
-                  className="scan"
-                  initial={{ top: "0%" }}
-                  animate={{ top: "100%" }}
-                  transition={{ duration: 1.35, ease: "easeInOut", delay: 0.25 }}
-                />
-              )}
-            </div>
-          </motion.div>
-          <ul className="callouts">
-            {hero.callouts.map((callout, index) => (
-              <motion.li
-                className="callout"
-                key={callout.kicker}
-                initial={reduce ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: reduce ? 0 : 1.45 + index * 0.28, duration: reduce ? 0 : 0.35 }}
-              >
-                <small>{callout.kicker}</small>
-                <strong>{callout.label}</strong>
-              </motion.li>
-            ))}
-          </ul>
+    <section className="hero-stage" id="hero" aria-labelledby="hero-title" onPointerMove={spotlight}>
+      <div className="hero-mesh" aria-hidden="true" />
+      <div className="hero-dots" aria-hidden="true" />
+      <div className="hero-spot" aria-hidden="true" />
+      <div className="wrap hero-grid">
+        <div className="copy">
+          <Kicker icon={Eye}>Benchmark</Kicker>
+          <h1 id="hero-title">Can an AI that builds a screen also see what's wrong with one?</h1>
+          <p className="lede">Measured from the live page, never written by a model.</p>
+          <div className="actions">
+            <a className="button button-solid" href="#results">
+              See the scores
+            </a>
+            <a className="button" href="https://github.com/Hariti076/blindspot">
+              <GitBranch size={16} aria-hidden="true" />
+              GitHub
+            </a>
+          </div>
         </div>
+        <div className="hero-mock float">
+          {"image" in desktop ? (
+            <DeviceFrame
+              src={desktop.image}
+              width={desktop.width}
+              height={desktop.height}
+              alt={`Pricing screenshot ${desktop.id}`}
+              device={desktop.device}
+              box={desktop.box}
+              tip={desktopRatio}
+            />
+          ) : null}
+          <DeviceFrame
+            src={data.example.image}
+            width={data.example.width}
+            height={data.example.height}
+            alt={`Pricing screenshot ${data.example.id}`}
+            device={data.example.device}
+            box={data.example.box}
+            tip={`${data.example.ratio}:1`}
+          />
+        </div>
+        <dl className="stats">
+          {stats.map(([value, label]) => (
+            <div className="stat glass" key={label}>
+              <dd>{value}</dd>
+              <dt>{label}</dt>
+            </div>
+          ))}
+        </dl>
+        <article className="demo glass" aria-labelledby="demo-title">
+          <Kicker icon={Eye}>Live contrast</Kicker>
+          <div className="demo-card">
+            <p>Studio</p>
+            <p className="price" style={{ color: `rgb(${fg.join(",")})` }} aria-hidden="true">
+              $36 / month
+            </p>
+            <p>$36 / month, painted in the color from the slider. This card is a demo, not a scored task.</p>
+          </div>
+          <label className="slider" htmlFor="contrast-slider">
+            Text color
+            <input
+              id="contrast-slider"
+              type="range"
+              min={0}
+              max={100}
+              value={amount}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={amount}
+              aria-valuetext={`${ratio.toFixed(2)} to 1, ${pass ? "pass" : "fail"}`}
+              onChange={(event) => setAmount(Number(event.target.value))}
+            />
+          </label>
+          <p className="ratio-row">
+            <span className="ratio">{ratio.toFixed(2)}:1</span>
+            <span className="pill" data-pass={pass ? "true" : "false"}>
+              {pass ? "Pass" : "Fail"}
+            </span>
+          </p>
+          <p>
+            Fail line {FAIL_LINE}:1. rgb({fg.join(", ")}) on rgb({PAPER.join(", ")}).
+          </p>
+        </article>
       </div>
     </section>
   );

@@ -1,21 +1,27 @@
 export type Measured = Record<string, string | number | boolean | number[] | null>;
 
-export type Task = {
-  id: string;
-  thumb: string;
-  flaw_type: string;
-  difficulty: string;
-  question: string;
-  options: string[] | null;
-  answer: string | number;
-  measured_values: Measured;
-  format: string;
+export type Box = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 };
 
-export type Prediction = {
-  raw: string;
-  parsed: string | number | null;
-  correct: boolean;
+export type Task = {
+  id: string;
+  image: string;
+  flaw_type: string;
+  difficulty: string;
+  device: string;
+  width: number;
+  height: number;
+  template: string;
+  question: string;
+  options: string[] | null;
+  format: string;
+  answer: string | number;
+  measured_values: Measured;
+  box: Box | null;
 };
 
 export type ScoreBucket = {
@@ -32,30 +38,29 @@ export type ModelSummary = {
   by_difficulty: Record<string, ScoreBucket>;
 };
 
+export type Example = {
+  id: string;
+  image: string;
+  target_text: string;
+  ratio: number;
+  fg: number[];
+  bg: number[];
+  width: number;
+  height: number;
+  device: string;
+  box: Box | null;
+};
+
 export type SiteData = {
-  placeholder: boolean;
-  validation: { pages: number; passed: number; failed: number };
-  hero: {
-    image: string;
-    id: string;
-    callouts: { kicker: string; label: string }[];
-  };
-  pipeline: {
-    id: string;
-    price: string;
-    fg: number[];
-    bg: number[];
-    json_text: string;
-  };
-  findings: { id: string; image: string; title: string; body: string }[];
-  counts: { by_flaw: Record<string, number>; by_difficulty: Record<string, number> };
+  screenshots: number;
+  validation_passed: number;
+  validation_failed: number;
+  flaw_types: number;
+  scored_tasks: number;
+  example: Example;
+  models: string[];
+  summary: Record<string, ModelSummary>;
   tasks: Task[];
-  results: {
-    placeholder: boolean;
-    models: string[];
-    summary: Record<string, ModelSummary> | null;
-    answers: Record<string, Record<string, Prediction>>;
-  };
 };
 
 export const FLAW_ORDER = [
@@ -75,3 +80,15 @@ export const FLAW_LABEL: Record<string, string> = {
   text_overflow: "Clipped text",
   none: "No flaw",
 };
+
+export const LINKS = [
+  ["why", "Why"],
+  ["how", "How"],
+  ["dataset", "Dataset"],
+  ["tasks", "Tasks"],
+  ["quiz", "Quiz"],
+  ["results", "Results"],
+  ["findings", "Findings"],
+  ["score", "Score"],
+  ["limits", "Limits"],
+] as const;

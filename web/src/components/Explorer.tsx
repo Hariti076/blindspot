@@ -1,114 +1,207 @@
-import { useMemo, useState } from "react";
-import { DIFFICULTY_ORDER, FLAW_LABEL, FLAW_ORDER, type SiteData, type Task } from "../types";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { LayoutGrid } from "lucide-react";
+import { DeviceFrame, FlawIcon, Kicker } from "../brand";
+import { formatMeasured } from "../format";
+import { DIFFICULTY_ORDER, FLAW_LABEL, FLAW_ORDER, type Task } from "../types";
 
-function formatValue(value: SiteData["tasks"][number]["measured_values"][string]): string {
-  if (Array.isArray(value)) return value.join(", ");
-  if (typeof value === "boolean") return value ? "true" : "false";
-  return String(value);
-}
+const PAGE_SIZE = 12;
 
-export function Explorer({ data }: { data: SiteData }) {
-  const [flaw, setFlaw] = useState("all");
-  const [difficulty, setDifficulty] = useState("all");
-  const [selectedId, setSelectedId] = useState(data.tasks[0]?.id ?? "");
-
-  const visible = useMemo(
-    () =>
-      data.tasks.filter(
-        (task) => (flaw === "all" || task.flaw_type === flaw) && (difficulty === "all" || task.difficulty === difficulty),
-      ),
-    [data.tasks, flaw, difficulty],
-  );
-  const selected = visible.find((task) => task.id === selectedId) ?? visible[0] ?? null;
-
-  return (
-    <section className="section wrap" id="tasks" aria-labelledby="tasks-title">
-      <div className="section-head">
-        <p className="kicker">Tasks</p>
-        <h2 id="tasks-title">{data.tasks.length} measured screens.</h2>
-      </div>
-      <div className="filters" role="group" aria-label="Flaw type">
-        <Filter label="All flaws" pressed={flaw === "all"} onClick={() => setFlaw("all")} />
-        {FLAW_ORDER.map((item) => (
-          <Filter key={item} label={FLAW_LABEL[item]} pressed={flaw === item} onClick={() => setFlaw(item)} />
-        ))}
-      </div>
-      <div className="filters" role="group" aria-label="Difficulty">
-        <Filter label="All difficulties" pressed={difficulty === "all"} onClick={() => setDifficulty("all")} />
-        {DIFFICULTY_ORDER.map((item) => (
-          <Filter key={item} label={item} pressed={difficulty === item} onClick={() => setDifficulty(item)} />
-        ))}
-      </div>
-      <div className="explorer">
-        <ul className="grid">
-          {visible.map((task) => (
-            <li key={task.id}>
-              <button
-                className="task"
-                type="button"
-                aria-pressed={selected?.id === task.id}
-                onClick={() => setSelectedId(task.id)}
-              >
-                <img src={task.thumb} alt="" loading="lazy" decoding="async" />
-                <span>
-                  {FLAW_LABEL[task.flaw_type]} · {task.difficulty}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        {selected ? <Detail task={selected} data={data} /> : <p>No tasks in this filter.</p>}
-      </div>
-    </section>
-  );
-}
-
-function Filter({ label, pressed, onClick }: { label: string; pressed: boolean; onClick: () => void }) {
+function Filter({
+  label,
+  pressed,
+  onClick,
+  flaw,
+}: {
+  label: string;
+  pressed: boolean;
+  onClick: () => void;
+  flaw?: string;
+}) {
   return (
     <button type="button" aria-pressed={pressed} onClick={onClick}>
+      {flaw ? <FlawIcon type={flaw} /> : null}
       {label}
     </button>
   );
 }
 
-function Detail({ task, data }: { task: Task; data: SiteData }) {
-  const answers = data.results.answers[task.id];
+export function Explorer({ tasks }: { tasks: Task[] }) {
+  const [flaw, setFlaw] = useState("all");
+  const [difficulty, setDifficulty] = useState("all");
+  const [device, setDevice] = useState("all");
+  const [page, setPage] = useState(0);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const visible = useMemo(
+    () =>
+      tasks.filter(
+        (task) =>
+          (flaw === "all" || task.flaw_type === flaw) &&
+          (difficulty === "all" || task.difficulty === difficulty) &&
+          (device === "all" || task.device === device),
+      ),
+    [tasks, flaw, difficulty, device],
+  );
+  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount - 1);
+  const slice = visible.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
+  const openTask = tasks.find((task) => task.id === openId) ?? null;
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (openId && !dialog.open) dialog.showModal();
+    if (!openId && dialog.open) dialog.close();
+  }, [openId]);
+
+  function setFilter(kind: "flaw" | "difficulty" | "device", value: string) {
+    setPage(0);
+    if (kind === "flaw") setFlaw(value);
+    if (kind === "difficulty") setDifficulty(value);
+    if (kind === "device") setDevice(value);
+  }
+
+  const from = visible.length === 0 ? 0 : safePage * PAGE_SIZE + 1;
+  const to = Math.min(visible.length, (safePage + 1) * PAGE_SIZE);
+
   return (
-    <article className="detail" aria-live="polite">
-      <img src={task.thumb} alt="" />
-      <h3>{FLAW_LABEL[task.flaw_type]}</h3>
-      <p>{task.question}</p>
-      <dl>
-        <dt>Verified answer</dt>
-        <dd>{String(task.answer)}</dd>
-        <dt>Difficulty</dt>
-        <dd>{task.difficulty}</dd>
-        {Object.entries(task.measured_values)
-          .filter(([key]) => key !== "flaw_type")
-          .map(([key, value]) => (
-            <div key={key}>
-              <dt>{key}</dt>
-              <dd>{formatValue(value)}</dd>
-            </div>
+    <section className="section" id="tasks" aria-labelledby="tasks-title">
+      <div className="wrap">
+        <div className="section-head">
+          <Kicker icon={LayoutGrid}>Task explorer</Kicker>
+          <h2 id="tasks-title">Every measured screen.</h2>
+          <p className="lede">Filter the set, open a screenshot, then reveal the answer and the measurement.</p>
+        </div>
+        <div className="filters" role="group" aria-label="Flaw type">
+          <Filter label="All flaws" pressed={flaw === "all"} onClick={() => setFilter("flaw", "all")} />
+          {FLAW_ORDER.map((item) => (
+            <Filter key={item} flaw={item} label={FLAW_LABEL[item]} pressed={flaw === item} onClick={() => setFilter("flaw", item)} />
           ))}
-      </dl>
-      {data.results.placeholder ? (
-        <p className="tag">Placeholder. No model has answered this task.</p>
+        </div>
+        <div className="filters" role="group" aria-label="Difficulty">
+          <Filter label="All difficulties" pressed={difficulty === "all"} onClick={() => setFilter("difficulty", "all")} />
+          {DIFFICULTY_ORDER.map((item) => (
+            <Filter
+              key={item}
+              label={item}
+              pressed={difficulty === item}
+              onClick={() => setFilter("difficulty", item)}
+            />
+          ))}
+        </div>
+        <div className="filters" role="group" aria-label="Device">
+          <Filter label="All devices" pressed={device === "all"} onClick={() => setFilter("device", "all")} />
+          <Filter label="Desktop" pressed={device === "desktop"} onClick={() => setFilter("device", "desktop")} />
+          <Filter label="Mobile" pressed={device === "mobile"} onClick={() => setFilter("device", "mobile")} />
+        </div>
+        <p className="count" aria-live="polite">
+          Showing {from}–{to} of {visible.length}
+        </p>
+        {slice.length === 0 ? (
+          <p>No tasks in this filter.</p>
+        ) : (
+          <ul className="grid">
+            {slice.map((task) => (
+              <li key={task.id}>
+                <button className="task" type="button" onClick={() => setOpenId(task.id)}>
+                  <DeviceFrame
+                    src={task.image}
+                    width={task.width}
+                    height={task.height}
+                    alt=""
+                    device={task.device}
+                  />
+                  <span>
+                    <FlawIcon type={task.flaw_type} />
+                    {FLAW_LABEL[task.flaw_type]} · {task.difficulty} · {task.device}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="pager">
+          <button type="button" disabled={safePage === 0} onClick={() => setPage(safePage - 1)}>
+            Previous
+          </button>
+          <span>
+            Page {safePage + 1} of {pageCount}
+          </span>
+          <button type="button" disabled={safePage >= pageCount - 1} onClick={() => setPage(safePage + 1)}>
+            Next
+          </button>
+        </div>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="modal"
+        aria-labelledby="task-dialog-title"
+        onClose={() => setOpenId(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        {openTask ? <TaskDialog task={openTask} onClose={() => dialogRef.current?.close()} /> : null}
+      </dialog>
+    </section>
+  );
+}
+
+function TaskDialog({ task, onClose }: { task: Task; onClose: () => void }) {
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => setRevealed(false), [task.id]);
+  const box = revealed && task.flaw_type !== "none" ? task.box : null;
+  return (
+    <div className="modal-body">
+      <div className="modal-bar">
+        <h3 id="task-dialog-title">
+          <FlawIcon type={task.flaw_type} />
+          {FLAW_LABEL[task.flaw_type]}
+        </h3>
+        <button type="button" className="button" onClick={onClose}>
+          Close
+        </button>
+      </div>
+      <DeviceFrame
+        src={task.image}
+        width={task.width}
+        height={task.height}
+        alt={`Screenshot ${task.id}`}
+        device={task.device}
+        box={box}
+      />
+      <p className="example-id">
+        {task.id} · {task.template} · {task.device} · {task.width}×{task.height}
+      </p>
+      <p className="question">{task.question}</p>
+      {task.options ? (
+        <>
+          <h4>Options</h4>
+          <ul className="options">
+            {task.options.map((option) => (
+              <li key={option}>{option}</li>
+            ))}
+          </ul>
+        </>
       ) : (
-        <dl>
-          {data.results.models.map((model) => {
-            const prediction = answers?.[model];
-            return (
-              <div key={model}>
-                <dt>{model}</dt>
-                <dd>
-                  {prediction ? `${prediction.raw || "—"} · ${prediction.correct ? "correct" : "miss"}` : "missing"}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
+        <p>Answer format: an integer count.</p>
       )}
-    </article>
+      {revealed ? (
+        <div className="reveal" aria-live="polite">
+          <p>
+            <strong>Answer.</strong> {String(task.answer)}
+          </p>
+          <p>
+            <strong>Measurement.</strong> {formatMeasured(task)}
+          </p>
+          {task.flaw_type !== "none" && !task.box ? <p>No bounding box was recorded for this page.</p> : null}
+        </div>
+      ) : (
+        <button type="button" className="button button-solid" onClick={() => setRevealed(true)}>
+          Reveal answer + measurement
+        </button>
+      )}
+    </div>
   );
 }

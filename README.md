@@ -137,7 +137,23 @@ Parsing is exact: an integer, `yes` / `no`, or one multiple-choice option copied
 
 ## Deploy
 
-The results site is static. `vercel.json` builds `web/` and publishes `web/dist`. Import this repository in Vercel, leave the root directory as the repository root, and deploy. No environment variables are required. Scores and thumbnails are already in `web/public`.
+The public site is the Vite app in `web/`. Screenshots and scores are already in `web/public`, so `/`, `/pipeline`, `/explorer`, `/play`, `/results`, and `/run` work with no API.
+
+Vercel project settings: root directory `web`, framework Vite, build command `npm run build`, output directory `dist`. `web/vercel.json` rewrites unknown routes to `/index.html`, so a refresh on `/pipeline` or `/audit` stays in the app.
+
+`/api/*` is rewritten to the Render service. The destination in `web/vercel.json` is the placeholder `https://YOUR_RENDER_SERVICE.onrender.com`. Replace `YOUR_RENDER_SERVICE` with the real host after the API is up (same change in the root `vercel.json` if the project root is the repository). Until then leave `VITE_BACKEND_URL` empty. Sign-in and `/audit` show “Backend not connected” and do not call the API. Set `VITE_BACKEND_URL` to the Render origin, with no trailing slash, and redeploy once the rewrite host is real. That keeps auth cookies on the Vercel domain.
+
+The API is not deployed on Vercel. `render.yaml` and `backend/Dockerfile` (Playwright’s Python image) are for Render. Production uses Postgres. Paste these on the Render service:
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | Render Postgres connection string (`render.yaml` wires this from the `blindspot-db` database) |
+| `JWT_SECRET` | Long random string (`render.yaml` can generate it) |
+| `COOKIE_SECURE` | `true` |
+| `CORS_ORIGIN` | The Vercel production origin, for example `https://your-app.vercel.app`, with no trailing slash |
+| `UPLOAD_DIR` | `/var/data/uploads` |
+
+After Render assigns a URL, paste that origin into Vercel as `BACKEND_URL`’s stand-in: replace `YOUR_RENDER_SERVICE` in `web/vercel.json`, set `VITE_BACKEND_URL` to the same origin, and redeploy. Do not put `JWT_SECRET` or database URLs in the frontend.
 
 ## Limitations
 

@@ -1,4 +1,5 @@
 .venv/
+node_modules/
 web/node_modules/
 web/dist/
 __pycache__/
@@ -7,3 +8,8 @@ __pycache__/
 *.debug.json
 .env
 .env.*
+!.env.example
+backend/data/
+uploads/
+*.db
+.vercel/
