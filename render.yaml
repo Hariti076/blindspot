@@ -4,7 +4,7 @@ services:
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
-    plan: starter
+    plan: 0.5c-512mb
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
@@ -26,6 +26,6 @@ services:
 
 databases:
   - name: blindspot-db
-    plan: basic
+    plan: free
     databaseName: blindspot
     postgresMajorVersion: "16"
