@@ -38,13 +38,18 @@ def playwright_status() -> tuple[bool, str]:
 
         def launch() -> None:
             try:
-                import playwright
+                from importlib.metadata import PackageNotFoundError, version as pkg_version
+
                 from playwright.sync_api import sync_playwright
 
-                outcome["version"] = playwright.__version__
+                try:
+                    installed = pkg_version("playwright")
+                except PackageNotFoundError:
+                    installed = "missing"
+                outcome["version"] = installed
                 browsers = os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "")
                 print(
-                    f"playwright probe version={playwright.__version__} "
+                    f"playwright probe version={installed} "
                     f"browsers_path={browsers or '(default)'} args={chromium_args()}",
                     flush=True,
                 )
