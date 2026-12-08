@@ -3,7 +3,6 @@ from __future__ import annotations
 import asyncio
 import io
 import json
-import os
 from pathlib import Path
 
 import httpx
@@ -13,6 +12,7 @@ from PIL import Image
 from sqlalchemy.orm import Session
 
 from .auth_routes import client_ip, require_csrf, require_user
+from .browser import launch_chromium
 from .config import settings
 from .db import get_db
 from .detectors import Issue, detect, probe_from_ground_truth
@@ -154,14 +154,6 @@ def _vision(image_bytes: bytes, mime: str, api_key: str) -> list[dict]:
     return issues if isinstance(issues, list) else []
 
 
-def chromium_args() -> list[str]:
-    args = ["--disable-dev-shm-usage"]
-    geteuid = getattr(os, "geteuid", None)
-    if geteuid is not None and geteuid() == 0:
-        args.append("--no-sandbox")
-    return args
-
-
 def _render(html: str, width: int, height: int) -> tuple[dict, bytes, str]:
     try:
         from playwright.sync_api import sync_playwright
@@ -169,7 +161,7 @@ def _render(html: str, width: int, height: int) -> tuple[dict, bytes, str]:
         raise HTTPException(status_code=503, detail="Playwright is not installed, so this page cannot be measured yet.") from error
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(args=chromium_args())
+            browser = launch_chromium(playwright)
             page = browser.new_page(viewport={"width": width, "height": height})
             try:
                 page.route("**/*", lambda route: route.abort())
